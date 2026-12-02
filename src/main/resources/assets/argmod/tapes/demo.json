@@ -1,0 +1,56 @@
+{
+ "label": "Tape 07",
+ "date": "MAR 14 1994",
+ "loop": true,
+ "clips": [
+  {
+   "image": "standby",
+   "duration": 4
+  },
+  {
+   "static": true,
+   "duration": 0.6
+  },
+  {
+   "image": "title",
+   "duration": 5
+  },
+  {
+   "image": "msg1",
+   "duration": 5
+  },
+  {
+   "image": "hidden",
+   "duration": 0.15
+  },
+  {
+   "image": "msg1",
+   "duration": 1
+  },
+  {
+   "sequence": "hall_",
+   "count": 12,
+   "fps": 3
+  },
+  {
+   "image": "msg2",
+   "duration": 4
+  },
+  {
+   "static": true,
+   "duration": 1.2
+  },
+  {
+   "image": "warning",
+   "duration": 4
+  },
+  {
+   "image": "end",
+   "duration": 3
+  },
+  {
+   "static": true,
+   "duration": 2
+  }
+ ]
+}

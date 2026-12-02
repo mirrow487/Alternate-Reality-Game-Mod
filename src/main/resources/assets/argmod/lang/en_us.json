@@ -1,0 +1,12 @@
+{
+	"itemGroup.argmod": "Alternate Reality Game",
+	"block.argmod.crt_computer": "CRT Computer",
+	"block.argmod.vhs_tape": "VHS Tape",
+	"key.category.argmod.main": "Alternate Reality Game",
+	"key.argmod.zoom": "Zoom into screen",
+	"key.argmod.atmosphere": "VHS atmosphere (auto/on/off)",
+	"message.argmod.view_hint": "[%s] Zoom into the screen   [%s] Stand up",
+	"message.argmod.atmosphere.auto": "VHS atmosphere: AUTO (near playing screens)",
+	"message.argmod.atmosphere.always": "VHS atmosphere: ALWAYS ON",
+	"message.argmod.atmosphere.off": "VHS atmosphere: OFF"
+}

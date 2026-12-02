@@ -1,0 +1,35 @@
+{
+	"schemaVersion": 1,
+	"id": "argmod",
+	"version": "${version}",
+	"name": "Alternate Reality Game Mod",
+	"description": "Analog horror props for ARG videos: detailed VHS tapes, an old CRT computer with a curved glass screen that plays tapes, a sit-and-zoom camera and a VHS atmosphere shader.",
+	"authors": [
+		"mirrow487"
+	],
+	"contact": {
+		"sources": "https://github.com/mirrow487/Alternate-Reality-Game-Mod"
+	},
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.mirrow.argmod.ArgMod"
+		],
+		"client": [
+			"com.mirrow.argmod.client.ArgModClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	},
+	"mixins": [
+		{
+			"config": "argmod.client.mixins.json",
+			"environment": "client"
+		}
+	]
+}
