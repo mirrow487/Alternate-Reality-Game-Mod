@@ -19,19 +19,20 @@ jobs:
         run: ./gradlew genSources --no-daemon --no-configuration-cache || true
       - name: Collect
         run: |
-          mkdir -p dump
-          find ~/.gradle .gradle -name '*.jar' 2>/dev/null | grep -i minecraft | tee dump/jars.txt
-          SRC=$(find ~/.gradle .gradle -name '*minecraft*sources*.jar' 2>/dev/null | head -1)
-          echo "SRC=$SRC" | tee -a dump/jars.txt
-          unzip -l "$SRC" | awk '{print $4}' > dump/all_files.txt
-          mkdir -p src && cd src && unzip -q -o "$SRC" && cd ..
+          W=$PWD
+          mkdir -p $W/dump $W/src
+          for SRC in $(find $W/.gradle ~/.gradle -name '*minecraft*sources*.jar' 2>/dev/null); do
+            echo "SRC=$SRC" >> $W/dump/jars.txt
+            unzip -l "$SRC" | awk '{print $4}' >> $W/dump/all_files.txt
+            (cd $W/src && unzip -q -o "$SRC")
+          done
           while read -r pat; do
             [ -z "$pat" ] && continue
-            grep -E "$pat" dump/all_files.txt | while read -r f; do
-              mkdir -p "dump/src/$(dirname "$f")"; cp "src/$f" "dump/src/$f" 2>/dev/null || true
+            grep -E "$pat" $W/dump/all_files.txt | sort -u | while read -r f; do
+              mkdir -p "$W/dump/src/$(dirname "$f")"; cp "$W/src/$f" "$W/dump/src/$f" 2>/dev/null || true
             done
-          done < dump-list.txt
-          ls -R dump | head -200
+          done < $W/dump-list.txt
+          find $W/dump -type f | head -200
       - uses: actions/upload-artifact@v4
         with:
           name: api-dump
