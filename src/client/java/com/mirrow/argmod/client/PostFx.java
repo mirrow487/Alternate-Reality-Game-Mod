@@ -41,7 +41,7 @@ public final class PostFx {
 	public static void cycleMode(Minecraft mc) {
 		mode = Mode.values()[(mode.ordinal() + 1) % Mode.values().length];
 		if (mc.player != null) {
-			mc.player.displayClientMessage(Component.translatable("message.argmod.atmosphere." + mode.name().toLowerCase()), true);
+			mc.gui.hud.setOverlayMessage(Component.translatable("message.argmod.atmosphere." + mode.name().toLowerCase()), true);
 		}
 	}
 

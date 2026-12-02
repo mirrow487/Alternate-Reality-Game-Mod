@@ -64,7 +64,7 @@ public final class ViewController {
 		TapeLibrary.clear();
 		mc.gameRenderer.setRenderBlockOutline(false);
 		if (mc.player != null) {
-			mc.player.displayClientMessage(Component.translatable("message.argmod.view_hint",
+			mc.gui.hud.setOverlayMessage(Component.translatable("message.argmod.view_hint",
 					ArgModClient.ZOOM_KEY.getTranslatedKeyMessage(), mc.options.keyShift.getTranslatedKeyMessage()), true);
 		}
 	}
