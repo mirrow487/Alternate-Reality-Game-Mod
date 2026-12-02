@@ -32,7 +32,10 @@ jobs:
               mkdir -p "$W/dump/src/$(dirname "$f")"; cp "$W/src/$f" "$W/dump/src/$f" 2>/dev/null || true
             done
           done < $W/dump-list.txt
-          find $W/dump -type f | head -200
+          echo "=====FILELIST"
+          grep -E 'client/renderer/(rendertype|blockentity|texture|state)|PostChain|PostPass|Camera|GameRenderer|SubmitNode|KeyMapping|LevelRenderer|ShaderManager|NativeImage|Lightmap|LightTexture|RenderPipelines' $W/dump/all_files.txt | sort -u
+          for f in $(find $W/dump/src -type f -name '*.java' | sort); do echo "=====FILE $f"; cat "$f"; done
+          echo "=====END"
       - uses: actions/upload-artifact@v4
         with:
           name: api-dump

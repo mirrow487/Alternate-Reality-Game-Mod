@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "argmod:block/vhs_tape"
+  },
+  "facing=east": {
+   "model": "argmod:block/vhs_tape",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "argmod:block/vhs_tape",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "argmod:block/vhs_tape",
+   "y": 270
+  }
+ }
+}
