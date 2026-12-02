@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "minecraft:black_dye",
+    "P": "minecraft:paper",
+    "N": "minecraft:iron_nugget"
+  },
+  "pattern": [
+    "BPB",
+    "NBN"
+  ],
+  "result": {
+    "id": "argmod:vhs_tape"
+  }
+}

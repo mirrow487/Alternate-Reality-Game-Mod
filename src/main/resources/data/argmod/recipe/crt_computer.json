@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:glass_pane",
+    "R": "minecraft:redstone",
+    "S": "minecraft:smooth_sandstone_slab"
+  },
+  "pattern": [
+    "IGI",
+    "IRI",
+    "SSS"
+  ],
+  "result": {
+    "id": "argmod:crt_computer"
+  }
+}
