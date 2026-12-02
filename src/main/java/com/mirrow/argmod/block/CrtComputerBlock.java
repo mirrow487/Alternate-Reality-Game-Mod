@@ -106,7 +106,7 @@ public class CrtComputerBlock extends BaseEntityBlock {
 				if (!level.isClientSide()) {
 					ItemStack tape = computer.ejectTape();
 					if (!player.getInventory().add(tape)) {
-						player.drop(tape, false);
+						net.minecraft.world.Containers.dropItemStack(level, player.getX(), player.getY(), player.getZ(), tape);
 					}
 					level.setBlock(pos, state.setValue(HAS_TAPE, false), Block.UPDATE_ALL);
 					computer.sync();

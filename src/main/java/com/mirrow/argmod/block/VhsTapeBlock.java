@@ -74,7 +74,7 @@ public class VhsTapeBlock extends BaseEntityBlock {
 			ItemStack stack = tape.takeStack();
 			level.removeBlock(pos, false);
 			if (!player.getInventory().add(stack)) {
-				player.drop(stack, false);
+				net.minecraft.world.Containers.dropItemStack(level, player.getX(), player.getY(), player.getZ(), stack);
 			}
 		}
 		return InteractionResult.SUCCESS;
